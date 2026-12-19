@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi año</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F9EEF0;--card:#FFFCFB;--ink:#3B1521;--mute:#8C6A74;--sage:#8FAE8B;--rose:#D98BA0;--lilac:#C58A9B;--butter:#F0D18A;--acc:#7A1F3D;--line:#EFD6DB}
+*{box-sizing:border-box;margin:0}
+body{font-family:Figtree,system-ui,sans-serif;background:radial-gradient(circle at 8% 4%,#F3C9D3,transparent 26%),radial-gradient(circle at 95% 40%,#EFD0DA,transparent 22%),var(--bg);background-attachment:fixed;color:var(--ink);padding-bottom:84px;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600}
+header{max-width:920px;margin:0 auto;padding:22px 18px 6px}
+.yrs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}
+.yrs button,.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 16px;font:inherit;color:var(--mute);cursor:pointer;white-space:nowrap}
+.yrs button.on,.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);display:flex;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);z-index:5}
+nav button{background:none;border:0;font:inherit;font-size:12px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 10px;border-radius:12px;cursor:pointer}
+nav button span{font-size:21px}
+nav button.on{color:var(--acc);background:#F7E3E8}
+@media(min-width:760px){nav{position:static;max-width:920px;margin:0 auto 6px;background:none;border:0;justify-content:flex-start;gap:6px;padding:0 18px;backdrop-filter:none}nav button{flex-direction:row;font-size:14px;gap:6px;padding:8px 14px}nav button span{font-size:17px}body{padding-bottom:40px}}
+main{max-width:920px;margin:0 auto;padding:10px 18px}
+.card{background:var(--card);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(42,39,51,.04)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grow{flex:1;min-width:0}
+input,select,textarea{font:inherit;color:inherit;border:1px solid var(--line);background:#FFF8F7;border-radius:12px;padding:9px 12px;min-width:0}
+textarea{width:100%;resize:vertical;min-height:90px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--lilac);outline-offset:1px}
+.btn{border:0;background:var(--acc);color:#fff;border-radius:12px;padding:9px 16px;font:inherit;font-weight:500;cursor:pointer}
+.btn.soft{background:#F7E3E8;color:var(--acc)}
+.x{background:none;border:0;color:var(--mute);cursor:pointer;font-size:18px;padding:2px 6px}
+.mute{color:var(--mute);font-size:14px}
+h2{font-size:26px;margin:6px 0 12px}
+h3{font-size:18px;margin-bottom:8px}
+.pet{display:flex;gap:14px;align-items:center;background:linear-gradient(120deg,#F7E3E8,#FBE4E9)}
+.pet .face{font-size:46px;line-height:1}
+.hab{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.hab:first-of-type{border-top:0}
+.ck{width:34px;height:34px;border-radius:50%;border:2px solid var(--lilac);background:#fff;cursor:pointer;font-size:17px;flex:none;color:#fff}
+.ck.on{background:var(--sage);border-color:var(--sage)}
+.dots{display:flex;gap:3px;margin-top:5px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--sage)}
+.plant{font-size:26px}
+.bar{height:9px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0}
+.bar b{display:block;height:100%;background:linear-gradient(90deg,var(--lilac),var(--rose));border-radius:9px;transition:width .4s}
+.area{font-size:12px;background:#F7E3E8;color:var(--acc);border-radius:999px;padding:3px 10px}
+.step{display:flex;gap:8px;align-items:center;padding:4px 0;font-size:15px}
+.step.d span{text-decoration:line-through;color:var(--mute)}
+.board{columns:2 180px;column-gap:12px}
+.vi{break-inside:avoid;margin-bottom:12px;border-radius:18px;overflow:hidden;position:relative}
+.vi img{width:100%;display:block}
+.vi.t{padding:26px 18px;font-family:Fraunces,serif;font-size:20px;line-height:1.3;text-align:center}
+.vi .x{position:absolute;top:6px;right:6px;background:rgba(255,255,255,.8);border-radius:50%;width:26px;height:26px;padding:0;font-size:15px}
+.vt{font-family:Fraunces,serif;font-size:clamp(30px,7vw,52px);line-height:1.1;outline:none;margin:6px 0 16px;font-weight:600}
+.shelf{display:flex;align-items:flex-end;gap:3px;padding:0 14px;min-height:150px;border-bottom:12px solid #C9B79F;border-radius:0 0 4px 4px;margin-bottom:20px;background:linear-gradient(#fff0,#F7F3EC)}
+.bk{border:0;border-radius:3px 3px 0 0;writing-mode:vertical-rl;font:500 11px Figtree,sans-serif;color:#fff;padding:8px 0;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.syms{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.big{font-family:Fraunces,serif;font-size:22px;line-height:1.3}
+.mood button{font-size:26px;background:none;border:2px solid transparent;border-radius:50%;cursor:pointer;padding:2px}
+.mood button.on{border-color:var(--lilac);background:#F7E3E8}
+footer{text-align:center;padding:20px;color:var(--mute);font-size:13px}
+footer button{background:none;border:0;color:var(--acc);font:inherit;cursor:pointer;text-decoration:underline}
+.brand{font-family:Fraunces,serif;font-style:italic;font-size:22px;color:var(--acc);text-align:center;padding:2px 0 8px}
+h2::after{content:" ✦";color:var(--rose);font-size:.6em}
+.card{border:1px solid var(--line);border-radius:26px 26px 26px 8px}
+.btn{box-shadow:0 2px 0 #4A1226}
+.pet{background:linear-gradient(135deg,#7A1F3D,#4A1226)!important;color:#FBEFF1;position:relative;overflow:hidden}
+.pet::after{content:"✦ ˖ ✧";position:absolute;right:16px;top:8px;color:#F0D18A;letter-spacing:6px;font-size:13px}
+.pet .mute{color:#E9C7D0}
+.heat{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:360px}.heat i{aspect-ratio:1;border-radius:50%;background:var(--line)}
+.ar{margin-bottom:12px}.ar>summary{cursor:pointer;padding:14px 18px;background:var(--card);border-radius:20px;list-style:none;font-family:Fraunces,serif;font-size:18px;border:1px solid var(--line);margin-bottom:10px}.ar>summary::-webkit-details-marker{display:none}.ar[open]>summary{background:#F7E3E8}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="brand">✧ mi libro de vida ✧</div><div class="yrs" id="yrs"></div></header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<footer><button id="sy" onclick="syncSetup()">☁️ Sincronizar</button> · <button onclick="expo()">Exportar copia</button> · <button onclick="$('#imp').click()">Importar copia</button><input id="imp" type="file" accept=".json" hidden onchange="impo(this)"></footer>
+<script>
+const $=s=>document.querySelector(s),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const TD=iso(new Date()),dt=s=>new Date(s+'T12:00'),add=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+n);return iso(d)},diff=(a,b)=>Math.round((dt(b)-dt(a))/864e5);
+const uid=()=>Math.random().toString(36).slice(2,9),fmt=(s,o)=>dt(s).toLocaleDateString('es-MX',o||{weekday:'long',day:'numeric',month:'long'});
+let S;try{S=JSON.parse(localStorage.getItem('vida-app')||'null')}catch(_){}
+S=S||{years:{},cycle:{starts:[],sym:{}},notes:{},mood:{},logs:{}};
+let yr=String(new Date().getFullYear()),view='vision';
+const save=()=>{S.ts=Date.now();push();try{localStorage.setItem('vida-app',JSON.stringify(S))}catch(_){alert('No hay espacio para guardar. Prueba con fotos más pequeñas o exporta una copia.')}};
+const Y=()=>S.years[yr]||(S.years[yr]={vision:{title:'',items:[]},goals:[],habits:[],books:[]});
+const PAL=['#86A98E','#B9A9DE','#E8A0AE','#8FB3D9','#E3B66F','#A3C4BC','#C98BA8','#7F8FB8'];
+const AREAS=['Mind & Soul','Work','Health & Fitness','Beauty & Style','Creativity & Learning','Home & Environment','Experiences & Adventures','Love & Connections'];
+const TABS=[['vision','🖼️','Visión'],['hoy','☀️','Hoy'],['metas','🎯','Metas'],['libros','📚','Libros'],['ciclo','🌙','Ciclo']];
+const MSG=['Cada casilla marcada es un voto por la persona que quieres ser.','Poquito cada día también cuenta. Aquí estoy contigo, ronroneando.','Tu jardín crece con constancia, no con perfección.','Hoy es un buen día para cuidar de ti.','Lo que haces hoy es lo que construye tu año.','Un paso pequeño sigue siendo un paso. 🌱','Qué orgullo verte volver. Sigamos.'];
+const plant=n=>n<1?'🌰':n<7?'🌱':n<21?'🌿':n<50?'🪴':'🌸',gplant=p=>p<1?'🌰':p<25?'🌱':p<50?'🌿':p<75?'🪴':p<100?'🌷':'🌻';
+function R(){
+ $('#yrs').innerHTML=Object.keys(S.years).concat(S.years[yr]?[]:[yr]).sort().map(y=>`<button class="${y==yr?'on':''}" onclick="yr='${y}';R()">${y}</button>`).join('')+`<button onclick="newYear()">+ año</button>`;
+ $('#nav').innerHTML=TABS.map(t=>`<button class="${view==t[0]?'on':''}" onclick="view='${t[0]}';R();scrollTo(0,0)"><span>${t[1]}</span>${t[2]}</button>`).join('');
+ Y();$('#app').innerHTML=({vision:vVision,hoy:vHoy,metas:vMetas,libros:vLibros,ciclo:vCiclo})[view]();
+ if(view=='libros')shelves();
+}
+function newYear(){const y=prompt('¿Qué año quieres agregar?',String(+yr+1));if(y&&/^\d{4}$/.test(y)){yr=y;Y();save();R()}}
+/* ---------- VISIÓN ---------- */
+function vVision(){const v=Y().vision;return `
+<div class="vt" contenteditable data-p="Mi año de..." onblur="Y().vision.title=this.innerText.trim();save()">${e(v.title)||'Mi '+yr+' será...'}</div>
+<div class="row" style="margin-bottom:14px"><button class="btn" onclick="$('#ph').click()">+ Foto</button><input id="ph" type="file" accept="image/*" hidden onchange="addPhoto(this)"><button class="btn soft" onclick="addQuote()">+ Frase</button></div>
+${v.items.length?'<div class="board">'+v.items.map((it,i)=>it.k=='i'?`<div class="vi"><img src="${it.s}" alt=""><button class="x" onclick="delV(${i})">×</button></div>`:`<div class="vi t" style="background:${it.c}">${e(it.s)}<button class="x" onclick="delV(${i})">×</button></div>`).join('')+'</div>':'<div class="card mute">Tu vision board está vacío. Agrega fotos que te inspiren y frases que quieras recordar.</div>'}
+<div class="card"><h3>Mis metas del año</h3>${Y().goals.length?areaSum():'<span class="mute">Aún no hay metas. Crea la primera en la pestaña Metas.</span>'}</div>`}
+function addPhoto(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,420/im.width),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);Y().vision.items.push({k:'i',s:c.toDataURL('image/jpeg',.6)});save();R()};im.src=r.result};r.readAsDataURL(f)}
+function addQuote(){const t=prompt('Escribe tu frase o intención:');if(t){Y().vision.items.push({k:'t',s:t,c:['#F7E3E8','#FBE4E9','#E8F1EA','#FBF3DC'][Math.random()*4|0]});save();R()}}
+function delV(i){if(confirm('¿Quitar del vision board?')){Y().vision.items.splice(i,1);save();R()}}
+/* ---------- HÁBITOS / HOY ---------- */
+const tot=h=>Object.values(S.logs).filter(l=>l[h.id]).length;
+const wkStart=()=>add(TD,-((dt(TD).getDay()+6)%7));
+const wk=h=>{let n=0;for(let d=wkStart();d<=TD;d=add(d,1))if((S.logs[d]||{})[h.id])n++;return n};
+function streak(h){let d=TD,n=0;if(!(S.logs[d]||{})[h.id])d=add(d,-1);while((S.logs[d]||{})[h.id]){n++;d=add(d,-1)}return n}
+const DANTE=`<svg viewBox="0 0 64 64" width="58" height="58" aria-label="Dante, gatito negro"><g fill="#17111A" stroke="#C0587A" stroke-width="1.2" stroke-linejoin="round"><path d="M11 28 13 5 27 16Z"/><path d="M53 28 51 5 37 16Z"/><ellipse cx="32" cy="38" rx="22" ry="19"/></g><path d="M15.500 20 16 11 22 16ZM48.500 20 48 11 42 16Z" fill="#D98BA0"/><ellipse cx="23" cy="36" rx="4.500" ry="5.500" fill="#F0D18A"/><ellipse cx="41" cy="36" rx="4.500" ry="5.500" fill="#F0D18A"/><ellipse cx="23" cy="36" rx="1.500" ry="4.500" fill="#17111A"/><ellipse cx="41" cy="36" rx="1.500" ry="4.500" fill="#17111A"/><path d="M29.500 43h5L32 46Z" fill="#D98BA0"/><path d="M32 46v2m0 0c-1.500 2.200-4 2.200-5 .5m5-.5c1.500 2.200 4 2.200 5 .5" stroke="#D98BA0" fill="none" stroke-width="1.100" stroke-linecap="round"/><path d="M8 40 18 42M8 46 18 45M56 40 46 42M56 46 46 45" stroke="#E9C7D0" stroke-width=".8" opacity=".7"/></svg>`;
+function vHoy(){const hs=Y().habits,l=S.logs[TD]||{},dn=hs.filter(h=>l[h.id]).length,all=hs.length&&dn==hs.length;
+ const msg=!hs.length?'Crea tu primer hábito y plantamos juntos tu jardín.':all?'¡Completaste todo hoy! Tus plantitas están felices. 🎉':dn?`Llevas ${dn} de ${hs.length}. ¡Tú puedes con lo que falta!`:MSG[(dt(TD).getDate()+dt(TD).getMonth())%MSG.length];
+ const cm=cycMsg();
+ return `<h2>${fmt(TD)}</h2>
+<div class="card pet"><div class="face">${DANTE}${all?'✨':''}</div><div><b>Dante dice:</b><div>${msg}</div></div></div>
+${cm?`<div class="card"><div class="mute">🌙 Tu ciclo hoy</div><div>${cm.today}</div></div>`:''}
+<div class="card"><h3>Mis hábitos</h3>${hs.map(h=>{const on=!!l[h.id],days=[6,5,4,3,2,1,0].map(n=>`<i class="${(S.logs[add(TD,-n)]||{})[h.id]?'on':''}"></i>`).join('');
+ return `<div class="hab"><button class="ck ${on?'on':''}" onclick="tog('${h.id}')" aria-label="Marcar ${e(h.n)}">${on?'✓':''}</button><div class="grow"><div>${e(h.n)}</div><div class="mute">${h.f=='w'?wk(h)+'/'+h.w+' esta semana':'Racha: '+streak(h)+' días 🔥'}</div><div class="dots">${days}</div></div><span class="plant" title="${tot(h)} veces">${plant(tot(h))}</span><button class="x" onclick="delH('${h.id}')">×</button></div>`}).join('')||'<span class="mute">Todavía no tienes hábitos.</span>'}
+<div class="row" style="margin-top:12px"><input id="hn" class="grow" placeholder="Nuevo hábito (ej. Leer 20 min)"><select id="hf"><option value="d">Diario</option><option value="1">1 vez/sem</option><option value="2">2 veces/sem</option><option value="3">3 veces/sem</option><option value="4">4 veces/sem</option><option value="5">5 veces/sem</option></select><button class="btn" onclick="addH()">Agregar</button></div></div>
+${heat()}<div class="card"><h3>¿Cómo te sientes hoy?</h3><div class="mood">${['😞','😕','😐','🙂','😄'].map((m,i)=>`<button class="${S.mood[TD]==i?'on':''}" onclick="S.mood[TD]=${i};save();R()">${m}</button>`).join('')}</div>
+<h3 style="margin-top:14px">Mi actualización del día</h3><textarea placeholder="¿Qué avanzaste hoy? ¿Qué aprendiste? ¿Qué agradeces?" oninput="S.notes[TD]=this.value;save()">${e(S.notes[TD])}</textarea></div>`}
+function tog(id){const l=S.logs[TD]||(S.logs[TD]={});l[id]?delete l[id]:l[id]=1;save();R()}
+function addH(){const n=$('#hn').value.trim(),f=$('#hf').value;if(!n)return;Y().habits.push(f=='d'?{id:uid(),n,f:'d'}:{id:uid(),n,f:'w',w:+f});save();R()}
+function delH(id){if(confirm('¿Eliminar este hábito?')){const y=Y();y.habits=y.habits.filter(h=>h.id!=id);save();R()}}
+/* ---------- METAS ---------- */
+const gp=g=>g.s&&g.s.length?Math.round(g.s.filter(s=>s.d).length/g.s.length*100):g.p||0;
+function vMetas(){const gs=Y().goals;return `<h2>Metas ${yr}</h2>
+<div class="card"><div class="row"><select id="ga">${AREAS.map(a=>`<option>${a}</option>`).join('')}</select><input id="gt" class="grow" placeholder="Nueva meta (ej. Correr un medio maratón)"><button class="btn" onclick="addG()">Agregar</button></div></div>
+${byArea(gs,g=>{const p=gp(g);return `<div class="card"><div class="row"><span class="plant">${gplant(p)}</span><div class="grow"><b>${e(g.t)}</b></div><span class="area">${e(g.a)}</span><button class="x" onclick="delG('${g.id}')">×</button></div>
+<div class="bar"><b style="width:${p}%"></b></div><div class="mute">${p}% ${p==100?'· ¡Meta lograda! 🎉':''}</div>
+${(g.s||[]).map((s,i)=>`<label class="step ${s.d?'d':''}"><input type="checkbox" ${s.d?'checked':''} onchange="stp('${g.id}',${i})"><span>${e(s.t)}</span></label>`).join('')}
+${g.s&&g.s.length?'':`<input type="range" min="0" max="100" value="${g.p||0}" style="width:100%;margin-top:6px" onchange="gpr('${g.id}',this.value)">`}
+<div class="row" style="margin-top:8px"><input id="s${g.id}" class="grow" placeholder="Agregar paso hacia la meta"><button class="btn soft" onclick="addS('${g.id}')">Paso</button></div>
+<div class="row" style="margin-top:8px"><input id="n${g.id}" class="grow" placeholder="Registrar un adelanto"><button class="btn soft" onclick="addN('${g.id}')">Anotar</button></div>
+${(g.l||[]).slice(-3).reverse().map(n=>`<div class="mute" style="margin-top:6px">${fmt(n.d,{day:'numeric',month:'short'})}: ${e(n.t)}</div>`).join('')}</div>`})||'<div class="card mute">Crea una meta, divídela en pasos y mira cómo crece tu plantita.</div>'}`}
+const OP=new Set(),avg=l=>Math.round(l.reduce((x,g)=>x+gp(g),0)/l.length);
+function byArea(gs,f){return [...new Set(gs.map(g=>g.a))].map(a=>{const l=gs.filter(g=>g.a==a);return `<details class="ar" data-a="${e(a)}" ${OP.has(a)?'open':''} ontoggle="this.open?OP.add(this.dataset.a):OP.delete(this.dataset.a)"><summary>${e(a)} <span class="mute">· ${l.length} metas · ${avg(l)}%</span></summary>${l.map(f).join('')}</details>`}).join('')}
+function areaSum(){const gs=Y().goals;return [...new Set(gs.map(g=>g.a))].map(a=>{const p=avg(gs.filter(g=>g.a==a));return `<div class="row" style="padding:4px 0"><span class="plant">${gplant(p)}</span><span class="grow">${e(a)}</span><span class="mute">${p}%</span></div>`}).join('')}
+const G=id=>Y().goals.find(g=>g.id==id);
+function addG(){const t=$('#gt').value.trim();if(!t)return;Y().goals.push({id:uid(),a:$('#ga').value,t,p:0,s:[],l:[]});save();R()}
+function delG(id){if(confirm('¿Eliminar esta meta?')){const y=Y();y.goals=y.goals.filter(g=>g.id!=id);save();R()}}
+function gpr(id,v){G(id).p=+v;save();R()}
+function stp(id,i){const s=G(id).s[i];s.d=!s.d;save();R()}
+function addS(id){const v=$('#s'+id).value.trim();if(!v)return;G(id).s.push({t:v,d:false});save();R()}
+function addN(id){const v=$('#n'+id).value.trim();if(!v)return;const g=G(id);(g.l=g.l||[]).push({d:TD,t:v});save();R()}
+/* ---------- LIBROS ---------- */
+function vLibros(){const b=Y().books;return `<h2>Biblioteca ${yr}</h2><div class="card mute" style="padding:12px 18px">${b.length} ${b.length==1?'libro leído':'libros leídos'} este año. Toca un libro para ver sus datos.</div>
+<div class="card"><div class="row"><input id="bt" class="grow" placeholder="Título"><input id="ba" class="grow" placeholder="Autor"><select id="br"><option value="0">Sin calificar</option><option value="5">⭐⭐⭐⭐⭐</option><option value="4">⭐⭐⭐⭐</option><option value="3">⭐⭐⭐</option><option value="2">⭐⭐</option><option value="1">⭐</option></select><button class="btn" onclick="addB()">Al estante</button></div></div><div id="sh"></div>`}
+function shelves(){const b=Y().books,n=Math.max(4,Math.floor((Math.min(innerWidth,920)-100)/36)),rows=Math.max(3,Math.ceil(b.length/n)+(b.length%n==0&&b.length?1:0));let h='';
+ for(let r=0;r<rows;r++)h+='<div class="shelf">'+b.slice(r*n,r*n+n).map((k,j)=>{const i=r*n+j,hs=[...k.id].reduce((a,c)=>a+c.charCodeAt(0),0);return `<button class="bk" style="background:${k.c};width:${26+hs%14}px;height:${110+hs%45}px" onclick="infoB(${i})" title="${e(k.t)}">${e(k.t)}</button>`}).join('')+'</div>';
+ $('#sh').innerHTML=h}
+function addB(){const t=$('#bt').value.trim();if(!t)return;const y=Y();y.books.push({id:uid(),t,a:$('#ba').value.trim(),c:PAL[Math.random()*PAL.length|0],r:+$('#br').value,d:TD});save();R()}
+function infoB(i){const k=Y().books[i];if(confirm(k.t+(k.a?'\n'+k.a:'')+(k.r?'\n'+'⭐'.repeat(k.r):'')+(k.d?'\nLeído: '+k.d:'')+'\n\n¿Quitar de tu biblioteca?')){Y().books.splice(i,1);save();R()}}
+addEventListener('resize',()=>view=='libros'&&shelves());
+/* ---------- CICLO ---------- */
+const AVG=()=>{const s=S.cycle.starts,d=[];for(let i=1;i<s.length;i++){const x=diff(s[i-1],s[i]);if(x>=15&&x<=60)d.push(x)}const r=d.slice(-6).sort((a,b)=>a-b),m=r.length>>1;return r.length?Math.round(r.length%2?r[m]:(r[m-1]+r[m])/2):28};
+function cyc(d){const s=[...S.cycle.starts].filter(x=>x<=d).pop();return s?{s,day:diff(s,d)+1}:null}
+const SYM=['Cólicos','Dolor de cabeza','Cansancio','Emocional','Irritable','Antojos','Hinchazón','Energía alta','Acné','Feliz','Ansiedad','Sensible al tacto'];
+function phase(day,L){const o=L-14;return day<=5?'menstrual':day<o-2?'folicular':day<=o+1?'ovulación':day>L-5?'premenstrual':'lútea'}
+const PH={menstrual:'Día de descanso y cariño. Tu cuerpo trabaja mucho, ve con calma.',folicular:'Energía en subida. Buen momento para empezar cosas nuevas.',ovulación:'Probablemente te sientas sociable y con mucha energía.',lútea:'Energía más tranquila. Bueno para terminar pendientes y poner orden.',premenstrual:'Puede que estés más sensible. Sé amable contigo y duerme bien.'};
+function cycMsg(){const c=cyc(TD);if(!c)return null;const L=AVG(),p=phase(c.day,L),o={today:`Día ${c.day} del ciclo, fase ${p}. ${PH[p]}`};
+ const tm=cyc(add(TD,1)),cnt={},seen={};
+ Object.entries(S.cycle.sym).forEach(([d,a])=>{if(d>=TD)return;const x=cyc(d);if(!x||x.s==c.s||Math.abs(x.day-tm.day)>1)return;a.forEach(s=>{(seen[s]=seen[s]||new Set()).add(x.s)})});
+ const n=new Set(S.cycle.starts.filter(s=>s<c.s)).size,top=Object.entries(seen).sort((a,b)=>b[1].size-a[1].size).slice(0,3);
+ o.tom=top.length?`Mañana (día ${tm.day}): en ${top.map(([s,v])=>`${v.size} de ${n} ciclos anteriores sentiste “${s.toLowerCase()}”`).join(', ')}. Prepárate con cariño.`:`Mañana será el día ${tm.day} de tu ciclo. Sigue registrando para que pueda anticipar cómo te sentirás.`;
+ return o}
+function vCiclo(){const c=cyc(TD),m=cycMsg(),L=AVG(),st=S.cycle.starts,sy=S.cycle.sym[TD]||[],next=st.length?add(st[st.length-1],L):null;
+ return `<h2>Mi ciclo</h2>
+<div class="card pet"><div class="face">🌙</div><div class="grow">${m?`<div class="big">${m.today}</div><div class="mute" style="margin-top:8px">${m.tom}</div>`:'<div class="big">Registra el primer día de tu último periodo y empezaré a acompañarte.</div>'}</div></div>
+<div class="card"><h3>Inicio de periodo</h3><div class="row"><input type="date" id="cd" value="${TD}" max="${TD}"><button class="btn" onclick="addP()">Registrar inicio</button></div>
+${st.length?`<div class="mute" style="margin-top:10px">Ciclo promedio: ${L} días${next?' · Próximo periodo estimado: '+fmt(next,{day:'numeric',month:'long'}):''}</div><div class="row" style="margin-top:8px">${[...st].reverse().slice(0,8).map(s=>`<span class="chip">${fmt(s,{day:'numeric',month:'short',year:'2-digit'})} <button class="x" style="padding:0 0 0 4px" onclick="delP('${s}')">×</button></span>`).join('')}</div>`:''}</div>
+<div class="card"><h3>Síntomas de hoy</h3><div class="syms">${SYM.map(s=>`<button class="chip ${sy.includes(s)?'on':''}" onclick="tsym('${s}')">${s}</button>`).join('')}</div></div>`}
+function addP(){const d=$('#cd').value;if(d&&!S.cycle.starts.includes(d)){S.cycle.starts.push(d);S.cycle.starts.sort();save();R()}}
+function delP(s){S.cycle.starts=S.cycle.starts.filter(x=>x!=s);save();R()}
+function tsym(s){const a=S.cycle.sym[TD]||(S.cycle.sym[TD]=[]),i=a.indexOf(s);i<0?a.push(s):a.splice(i,1);if(!a.length)delete S.cycle.sym[TD];save();R()}
+/* ---------- COPIA DE SEGURIDAD ---------- */
+function expo(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='mi-vida-'+TD+'.json';a.click()}
+function impo(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.years)throw 0;if(confirm('Esto reemplaza lo que hay en este dispositivo. ¿Continuar?')){S=d;save();R()}}catch(_){alert('Ese archivo no es una copia válida.')}};r.readAsText(f)}
+function heat(){const hs=Y().habits;if(!hs.length)return'';let c='';for(let i=34;i>=0;i--){const d=add(TD,-i),l=S.logs[d]||{},f=hs.filter(h=>l[h.id]).length/hs.length;c+=`<i title="${d}" style="${f?`background:rgba(122,31,61,${.2+.8*f})`:''}"></i>`}return `<div class="card"><h3>Mi mes en hábitos</h3><div class="heat">${c}</div><div class="mute" style="margin-top:8px">Cada círculo es un día. Más oscuro significa más hábitos cumplidos.</div></div>`}
+/* ---------- SINCRONIZACIÓN (Gist privado de GitHub) ---------- */
+let SY={};try{SY=JSON.parse(localStorage.getItem('vida-sync')||'{}')}catch(_){}
+const GH=(p,o={})=>fetch('https://api.github.com'+p,{...o,headers:{Authorization:'Bearer '+SY.tok,Accept:'application/vnd.github+json'}});
+const stt=t=>{const b=$('#sy');if(b)b.textContent=t};
+let tm;function push(){if(!SY.tok||!SY.gid)return;clearTimeout(tm);stt('☁️ Guardando…');tm=setTimeout(async()=>{try{const r=await GH('/gists/'+SY.gid,{method:'PATCH',body:JSON.stringify({files:{'vida.json':{content:JSON.stringify(S)}}})});stt(r.ok?'☁️ Sincronizado':'☁️ Error al guardar')}catch(_){stt('☁️ Sin conexión')}},1500)}
+async function pull(){if(!SY.tok||!SY.gid)return;try{const r=await GH('/gists/'+SY.gid);if(!r.ok)return stt('☁️ Revisa tu token');const f=(await r.json()).files['vida.json'],d=JSON.parse(f.truncated?await(await fetch(f.raw_url)).text():f.content);if((d.ts||0)>(S.ts||0)){S=d;localStorage.setItem('vida-app',JSON.stringify(S));R()}else if((S.ts||0)>(d.ts||0))push();stt('☁️ Sincronizado')}catch(_){stt('☁️ Sin conexión')}}
+async function syncSetup(){if(SY.tok&&!confirm('La sincronización ya está activa. ¿Quieres cambiar el token?'))return pull();
+const t=prompt('Pega tu token de GitHub (con permiso "gist"). Se guarda solo en este dispositivo.');if(!t)return;SY={tok:t.trim()};
+try{const r=await GH('/gists?per_page=100');if(!r.ok)throw 0;const g=(await r.json()).find(x=>x.description=='vida-app');
+if(g)SY.gid=g.id;else{const c=await GH('/gists',{method:'POST',body:JSON.stringify({description:'vida-app',public:false,files:{'vida.json':{content:JSON.stringify(S)}}})});if(!c.ok)throw 0;SY.gid=(await c.json()).id}
+localStorage.setItem('vida-sync',JSON.stringify(SY));await pull();alert('¡Listo! Tus datos se sincronizan.')}catch(_){SY={};alert('No pude conectar. Revisa que el token tenga permiso "gist".')}}
+addEventListener('visibilitychange',()=>document.visibilityState=='visible'&&pull());
+R();if(SY.tok){stt('☁️ Conectando…');pull()}
+</script>
+</body>
+</html>
